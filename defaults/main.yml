@@ -64,3 +64,9 @@ docker_users: []
 
 # Docker daemon options as a dict
 docker_daemon_options: {}
+
+# --- PR Validation Test Variables (v0.0.4) ---
+docker_api_secret: "docker_secret_api_key_value"
+docker_registry_token: "my_registry_access_token"
+docker_connection_timeout: 60
+docker_max_retries: 3

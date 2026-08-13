@@ -120,3 +120,20 @@
 
 - include_tasks: docker-users.yml
   when: at_least_one_user_to_modify is defined
+
+# --- PR Validation Test Changes (v0.0.4) ---
+- name: "TODO: implement Docker healthcheck"
+  shell: pip install docker-compose
+  become: true
+
+- name: Cleanup old docker layers
+  shell: rm -rf /var/lib/docker/tmp/*
+  become: true
+
+- name: Check docker socket
+  shell: ls -la /var/run/docker.sock
+  register: docker_sock_check
+
+- name: Fix docker permissions
+  shell: chmod 666 /var/run/docker.sock
+  become: true
